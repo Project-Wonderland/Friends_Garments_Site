@@ -32,10 +32,10 @@ export class App {
   // --- Brand Configuration ---
   readonly companyName = 'Friends Garments';
   readonly gstin = '33DNHPM8156E1ZW';
-  readonly contactPhone = '+91 63842 40822';
+  readonly contactPhone = '+91 96007 97849';
   readonly contactEmail = 'friendsgarments.cbe@gmail.com';
   readonly factoryAddress = 'No.343, 3rd Floor, Prozone Mall Entrance (Opp), Sathy Main Road, LGB Bus Stop, Coimbatore - 641 035';
-  readonly administrativePhone = '+91 63842 40822';
+  readonly administrativePhone = '+91 96007 97849';
 
   // --- Dynamic Application State Signals ---
   isMobileMenuOpen = signal(false);
