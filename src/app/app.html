@@ -1,0 +1,1264 @@
+<!-- Top Info Bar -->
+<div class="bg-slate-950 text-slate-200 text-xs py-2 border-b border-slate-800">
+  <div class="container mx-auto px-4 md:px-6 flex justify-between items-center flex-wrap gap-2">
+    <div class="flex gap-4 flex-wrap">
+      <span class="flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-500"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        {{ contactPhone }}
+      </span>
+      <span class="flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-500"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        {{ contactEmail }}
+      </span>
+      <span class="font-semibold text-orange-500 flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        GSTIN: {{ gstin }}
+      </span>
+    </div>
+    <div class="hidden sm:inline text-slate-400">
+      Pan India Bulk Stitching & Cargo Delivery Support
+    </div>
+  </div>
+</div>
+
+<!-- Header Navigation -->
+<header class="sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-200/50 z-50 transition-all duration-300">
+  <div class="container mx-auto px-4 md:px-6 h-20 flex justify-between items-center">
+    <a href="#" (click)="scrollToSection('home', $event)" class="flex items-center gap-2.5 text-2xl font-black font-heading text-slate-900">
+      <span class="w-9 h-9 bg-orange-600 text-white rounded-tr-xl rounded-bl-xl rounded-tl-xl rounded-br-none flex items-center justify-content-center text-lg font-black">F</span>
+      <span>Friends<span class="text-orange-600">Garments</span></span>
+    </a>
+    
+    <nav class="hidden lg:flex items-center gap-7">
+      <a href="#home" (click)="scrollToSection('home', $event)" [class.text-orange-600]="activeSection() === 'home'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        Home
+        <span [class.w-full]="activeSection() === 'home'" [class.w-0]="activeSection() !== 'home'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <a href="#about" (click)="scrollToSection('about', $event)" [class.text-orange-600]="activeSection() === 'about'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        About Us
+        <span [class.w-full]="activeSection() === 'about'" [class.w-0]="activeSection() !== 'about'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <a href="#products" (click)="scrollToSection('products', $event)" [class.text-orange-600]="activeSection() === 'products'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        Products
+        <span [class.w-full]="activeSection() === 'products'" [class.w-0]="activeSection() !== 'products'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <a href="#industries" (click)="scrollToSection('industries', $event)" [class.text-orange-600]="activeSection() === 'industries'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        Industries
+        <span [class.w-full]="activeSection() === 'industries'" [class.w-0]="activeSection() !== 'industries'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <a href="#process" (click)="scrollToSection('process', $event)" [class.text-orange-600]="activeSection() === 'process'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        Process
+        <span [class.w-full]="activeSection() === 'process'" [class.w-0]="activeSection() !== 'process'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <a href="#gallery" (click)="scrollToSection('gallery', $event)" [class.text-orange-600]="activeSection() === 'gallery'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        Gallery
+        <span [class.w-full]="activeSection() === 'gallery'" [class.w-0]="activeSection() !== 'gallery'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <a href="#faq" (click)="scrollToSection('faq', $event)" [class.text-orange-600]="activeSection() === 'faq'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        FAQ
+        <span [class.w-full]="activeSection() === 'faq'" [class.w-0]="activeSection() !== 'faq'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <a href="#contact" (click)="scrollToSection('contact', $event)" [class.text-orange-600]="activeSection() === 'contact'" class="relative text-sm font-medium hover:text-orange-600 transition-colors pb-1.5">
+        Contact
+        <span [class.w-full]="activeSection() === 'contact'" [class.w-0]="activeSection() !== 'contact'" class="absolute bottom-0 left-0 h-0.5 bg-orange-600 transition-all duration-300"></span>
+      </a>
+      <button (click)="openQuoteModal()" class="ml-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm px-6 py-2.5 rounded shadow-lg shadow-orange-600/20 transition-all duration-300">Request Quote</button>
+    </nav>
+    
+    <button (click)="isMobileMenuOpen.set(!isMobileMenuOpen())" class="lg:hidden p-2 text-slate-800" aria-label="Toggle Menu">
+      <svg *ngIf="!isMobileMenuOpen()" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <svg *ngIf="isMobileMenuOpen()" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div *ngIf="isMobileMenuOpen()" class="lg:hidden fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-[100] p-8 flex flex-col gap-6 animate-slide-in">
+  <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+    <span class="text-xl font-bold text-slate-900">Navigation</span>
+    <button (click)="isMobileMenuOpen.set(false)" class="text-slate-600">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  
+  <div class="flex flex-col gap-4">
+    <a href="#home" (click)="scrollToSection('home', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">Home</a>
+    <a href="#about" (click)="scrollToSection('about', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">About Us</a>
+    <a href="#products" (click)="scrollToSection('products', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">Products</a>
+    <a href="#industries" (click)="scrollToSection('industries', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">Industries</a>
+    <a href="#process" (click)="scrollToSection('process', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">Process</a>
+    <a href="#gallery" (click)="scrollToSection('gallery', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">Gallery</a>
+    <a href="#faq" (click)="scrollToSection('faq', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">FAQ</a>
+    <a href="#contact" (click)="scrollToSection('contact', $event)" class="text-lg font-medium text-slate-800 hover:text-orange-600">Contact</a>
+  </div>
+  
+  <div class="mt-auto border-t border-slate-100 pt-6">
+    <p class="text-xs text-slate-500 mb-2 font-semibold">GSTIN: {{ gstin }}</p>
+    <button (click)="isMobileMenuOpen.set(false); openQuoteModal()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded shadow-lg">Request Quote</button>
+  </div>
+</div>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="relative bg-slate-950 text-white py-20 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('images/friends_hero.png');"></div>
+    <div class="absolute inset-0 bg-radial-gradient-hero pointer-events-none"></div>
+    
+    <div class="container mx-auto px-4 md:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 flex flex-col items-start">
+        <span class="inline-block bg-orange-600/20 text-orange-500 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-500/20 uppercase tracking-widest mb-6">ISO 9001:2015 Stitching Factory</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black font-heading leading-tight text-white mb-6">
+          Premium Uniform Manufacturing & Stitching Solutions
+        </h1>
+        <p class="text-lg text-slate-300 font-light mb-8 max-w-xl">
+          We manufacture high-quality customized uniforms for schools, colleges, offices, industries, hospitals, hotels, and businesses across India. Hand-stitched styling with custom branding.
+        </p>
+        
+        <div class="flex gap-4 flex-wrap mb-12 w-full sm:w-auto">
+          <button (click)="openQuoteModal()" class="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white font-bold px-8 py-4 rounded shadow-lg shadow-orange-600/30 transition duration-300">Get Free Quote</button>
+          <a href="#products" (click)="scrollToSection('products', $event)" class="w-full sm:w-auto border-2 border-white hover:bg-white hover:text-slate-950 text-center font-bold px-8 py-3.5 rounded transition duration-300">View Products</a>
+        </div>
+        
+        <div class="flex gap-8 border-t border-slate-800 pt-8 w-full">
+          <div>
+            <p class="text-3xl font-bold text-orange-500">15+</p>
+            <p class="text-xs text-slate-400">Years of Experience</p>
+          </div>
+          <div class="border-l border-slate-800 pl-8">
+            <p class="text-3xl font-bold text-orange-500">5M+</p>
+            <p class="text-xs text-slate-400">Meters Fabric Handled</p>
+          </div>
+          <div class="border-l border-slate-800 pl-8">
+            <p class="text-3xl font-bold text-orange-500">500+</p>
+            <p class="text-xs text-slate-400">Happy Corporate Clients</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="lg:col-span-5 flex justify-center relative">
+        <div class="relative w-full max-w-md aspect-square bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl flex items-center justify-center overflow-hidden">
+          <div class="absolute inset-0 bg-cover bg-center opacity-40 rounded-2xl transform scale-102 transition duration-500" style="background-image: url('images/friends_hero.png');"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+          
+          <!-- Floating UI items -->
+          <div class="absolute top-6 left-6 bg-white/95 backdrop-blur text-slate-900 px-4 py-2.5 rounded-xl shadow-lg border border-white/40 flex items-center gap-2.5 transform hover:scale-105 transition duration-300">
+            <span class="text-lg">🏆</span>
+            <div>
+              <p class="text-xs font-bold leading-none">Premium Quality</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Certified Fabrics Only</p>
+            </div>
+          </div>
+          
+          <div class="absolute bottom-6 right-6 bg-white/95 backdrop-blur text-slate-900 px-4 py-2.5 rounded-xl shadow-lg border border-white/40 flex items-center gap-2.5 transform hover:scale-105 transition duration-300">
+            <span class="text-lg">⚡</span>
+            <div>
+              <p class="text-xs font-bold leading-none">Fast Delivery</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Pan-India Logistics</p>
+            </div>
+          </div>
+          
+          <span class="text-white/80 font-heading text-lg font-bold border-2 border-white/20 px-6 py-2.5 rounded-full backdrop-blur-md relative z-10">Friends Garments</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Logos Banner -->
+  <section class="py-8 bg-slate-50 border-b border-slate-200/50 overflow-hidden">
+    <div class="container mx-auto px-4">
+      <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-400 mb-6">Trusted by Leading Organizations & Brands</p>
+      <div class="flex justify-center flex-wrap gap-8 md:gap-16 opacity-40">
+        <span class="text-lg font-bold text-slate-900 font-heading">Apex Corporates</span>
+        <span class="text-lg font-bold text-slate-900 font-heading">National Public School</span>
+        <span class="text-lg font-bold text-slate-900 font-heading">Metro Hospital</span>
+        <span class="text-lg font-bold text-slate-900 font-heading">Grand Plaza Hotels</span>
+        <span class="text-lg font-bold text-slate-900 font-heading">Securitas India</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-24 bg-white">
+    <div class="container mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div class="relative grid grid-cols-12 gap-4">
+        <div class="col-span-8 rounded-2xl overflow-hidden aspect-video shadow-lg bg-cover bg-center" style="background-image: url('images/friends_hero.png'); height: 260px;"></div>
+        <div class="col-span-4 rounded-2xl overflow-hidden shadow-lg bg-cover bg-center" style="background-image: url('images/school_uniform.png'); height: 180px; margin-top: 40px;"></div>
+        <div class="col-span-3 rounded-2xl overflow-hidden shadow-lg bg-cover bg-center" style="background-image: url('images/corporate_uniform.png'); height: 140px; margin-top: -60px;"></div>
+        <div class="col-span-9 rounded-2xl overflow-hidden shadow-lg bg-cover bg-center" style="background-image: url('images/industrial_uniform.png'); height: 200px; margin-top: -20px;"></div>
+        
+        <div class="absolute bottom-4 left-4 bg-orange-600 text-white p-6 rounded-2xl shadow-xl max-w-[160px] text-center transform rotate-[-2deg]">
+          <span class="block text-4xl font-extrabold font-heading mb-1">15+</span>
+          <span class="text-xs font-semibold uppercase leading-none">Years Stitched Perfectly</span>
+        </div>
+      </div>
+      
+      <div class="flex flex-col items-start">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">About the Company</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-6">The Blueprint of Elite Quality in Bulk Tailoring</h2>
+        <p class="text-slate-600 mb-8 leading-relaxed">
+          For over 15 years, Friends Garments has stood as a pioneer in bulk uniform manufacturing. We are brand custodians. We design, prototype, and manufacture custom apparel that empowers teams, elevates institution branding, and ensures full work-day comfort.
+        </p>
+        
+        <div class="flex flex-col gap-6 w-full">
+          <div class="flex gap-4">
+            <span class="flex-shrink-0 w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center font-bold">✓</span>
+            <div>
+              <h4 class="text-lg font-bold text-slate-900 mb-1">Premium Quality Fabrics</h4>
+              <p class="text-sm text-slate-500">Certified colorfast, breathable, and shrink-resistant fabrics for long-term daily wear.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-4">
+            <span class="flex-shrink-0 w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center font-bold">✓</span>
+            <div>
+              <h4 class="text-lg font-bold text-slate-900 mb-1">Rigorous Quality Assurance</h4>
+              <p class="text-sm text-slate-500">Every uniform undergoes double-pass seam durability checks and dimensional audits.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-4">
+            <span class="flex-shrink-0 w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center font-bold">✓</span>
+            <div>
+              <h4 class="text-lg font-bold text-slate-900 mb-1">Modern Manufacturing Facility</h4>
+              <p class="text-sm text-slate-500">Equipped with state-of-the-art Japanese automated sewing machinery and high-finish embroidery lines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Uniform Categories / Products Section -->
+  <section id="products" class="py-24 bg-slate-50 border-t border-b border-slate-200/50">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">Our Catalog</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">Our Uniform Categories</h2>
+        <p class="text-slate-500">Explore our extensive range of high-performance custom uniforms. Use the category pills or input a search term to find what you need.</p>
+      </div>
+      
+      <!-- Filters & Search Toolbar -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/60 flex flex-col lg:flex-row justify-between items-center gap-6 mb-12">
+        <div class="relative w-full lg:max-w-md">
+          <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input type="text" 
+                 [ngModel]="searchTerm()" 
+                 (ngModelChange)="searchTerm.set($event)"
+                 placeholder="Search uniforms (e.g. blazer, scrub, safety)..." 
+                 class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 text-sm transition-all duration-300">
+        </div>
+        
+        <div class="flex gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
+          <button (click)="activeFilter.set('all')" [class]="activeFilter() === 'all' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">All</button>
+          <button (click)="activeFilter.set('school')" [class]="activeFilter() === 'school' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">School & College</button>
+          <button (click)="activeFilter.set('corporate')" [class]="activeFilter() === 'corporate' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">Corporate Office</button>
+          <button (click)="activeFilter.set('industrial')" [class]="activeFilter() === 'industrial' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">Industrial & Safety</button>
+          <button (click)="activeFilter.set('medical')" [class]="activeFilter() === 'medical' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">Medical Scrubs</button>
+          <button (click)="activeFilter.set('hospitality')" [class]="activeFilter() === 'hospitality' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">Hospitality & Chef</button>
+          <button (click)="activeFilter.set('services')" [class]="activeFilter() === 'services' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">Security & Maid</button>
+          <button (click)="activeFilter.set('sports')" [class]="activeFilter() === 'sports' ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'" class="whitespace-nowrap px-5 py-2.5 text-xs font-bold rounded-full border transition-all duration-300">Sports & Tees</button>
+        </div>
+      </div>
+      
+      <!-- Products Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+        <div *ngFor="let prod of filteredProducts()" class="bg-white border border-slate-200/60 rounded-2xl shadow-sm overflow-hidden flex flex-col group hover:-translate-y-1.5 hover:shadow-xl hover:border-orange-500/20 transition-all duration-500">
+          <div class="relative aspect-[1.1] bg-slate-100 overflow-hidden">
+            <span class="absolute top-4 left-4 bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded uppercase tracking-wider z-10">{{ prod.badge }}</span>
+            <img [src]="prod.image" [alt]="prod.title" class="w-full height-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-base font-bold text-slate-900 mb-2 font-heading">{{ prod.title }}</h3>
+            <p class="text-xs text-slate-500 mb-4 flex-grow">{{ prod.desc }}</p>
+            
+            <!-- Fabric Color Selection Swatches -->
+            <div *ngIf="prod.colors && prod.colors.length > 0" class="mb-4">
+              <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-2 block">Fabric Colors</span>
+              <div class="flex gap-2">
+                <button *ngFor="let c of prod.colors" 
+                        (click)="selectSwatch(prod.id, c)"
+                        [title]="c.name"
+                        [style.background-color]="c.hex" 
+                        [class.ring-2]="activeSwatches()[prod.id]?.hex === c.hex"
+                        class="w-5 h-5 rounded-full border border-white ring-orange-600 ring-offset-1 transition-all duration-200"></button>
+              </div>
+              <span class="text-[10px] text-orange-600 font-semibold mt-1.5 block">Selected: {{ activeSwatches()[prod.id]?.name }}</span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2 mt-auto">
+              <button (click)="openSizeModal(getSizeTabType(prod))" class="border border-slate-200 hover:border-slate-800 text-slate-700 hover:text-slate-900 font-semibold text-xs py-2.5 rounded-lg transition duration-200">Size Chart</button>
+              <button (click)="enquireProduct(prod)" class="bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs py-2.5 rounded-lg transition duration-200">Enquire</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Filter Empty State -->
+        <div *ngIf="filteredProducts().length === 0" class="col-span-full border-2 border-dashed border-slate-200 p-16 rounded-2xl text-center">
+          <p class="text-slate-400 font-medium">No matching uniforms found. Try adjusting your query or filters.</p>
+        </div>
+      </div>
+      
+      <!-- Catalogue Banner -->
+      <div class="bg-gradient-to-r from-slate-950 to-slate-900 text-white rounded-2xl p-8 lg:p-12 flex flex-col md:flex-row justify-between items-center gap-8 shadow-xl">
+        <div>
+          <h3 class="text-xl lg:text-2xl font-bold font-heading mb-2">Need Sizing Help or a Physical Catalogue?</h3>
+          <p class="text-slate-400 text-sm max-w-xl">Download the complete catalogue breakdown detailing sizes, cloth composition, and wash care. Click interactive sizing to view body measurement metrics.</p>
+        </div>
+        <div class="flex gap-4 flex-wrap flex-shrink-0">
+          <a href="#" (click)="downloadCatalogue($event)" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm px-6 py-3 rounded-lg flex items-center gap-2 transition duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download Catalogue
+          </a>
+          <button (click)="openSizeModal('shirts')" class="border border-white/20 hover:bg-white hover:text-slate-950 font-bold text-sm px-6 py-3 rounded-lg transition duration-300">Interactive Size Chart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries We Serve -->
+  <section id="industries" class="py-24 bg-white">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">Client Industries</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">Industries We Serve</h2>
+        <p class="text-slate-500">From educational campuses to heavy industries and luxury hospitality establishments, we customize designs for every specialized professional environment.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🏫</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Schools & Colleges</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Durable, comfortable, and unified dress code sets including shirts, blazers, skirts, trousers, and sports jerseys.</p>
+        </div>
+        
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🏢</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Corporate Offices</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Polished corporate identity uniforms, tailored business suits, custom polo shirts, and formal executive wear.</p>
+        </div>
+        
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🏭</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Factories & Industrial</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Heavy-duty protective boiler suits, flame-resistant workwear, and high-durability mechanised operator clothing.</p>
+        </div>
+        
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🏥</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Hospitals & Clinics</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Sterile doctor lab coats, lightweight surgical scrubs, nurse tunic sets, and patient apparel.</p>
+        </div>
+        
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🏨</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Hotels & Restaurants</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Refined front desk jackets, bellboy shirts, chef coats/aprons, and cleaning service uniforms matching hotel themes.</p>
+        </div>
+        
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🛡️</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Security Agencies</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Tough security guard apparel featuring custom epaulets, metal badge hooks, tactical belts, and head caps.</p>
+        </div>
+        
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🧹</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Housekeeping</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Highly functional comfort tunic sets, flexible trousers, and housekeeping aprons optimized for manual movement.</p>
+        </div>
+        
+        <div class="border border-slate-100 p-8 rounded-2xl hover:shadow-xl hover:border-orange-500/20 relative overflow-hidden group transition-all duration-300">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-slate-900 group-hover:bg-orange-600 transition duration-300"></div>
+          <span class="text-4xl block mb-6">🚚</span>
+          <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Logistics & Delivery</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Comfortable quick-dry polo shirts, weather-resistant jackets, and functional cargo pants for delivery teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stitching Process Timeline -->
+  <section id="process" class="py-24 bg-slate-50 border-t border-b border-slate-200/50">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">How We Stitch Quality</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">Our Manufacturing Process</h2>
+        <p class="text-slate-500">We utilize a structured 8-stage manufacturing workflow to guarantee consistency, accurate brand colors, and perfect fits for bulk orders.</p>
+      </div>
+      
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Center line on desktop -->
+        <div class="absolute left-6 md:left-1/2 top-4 bottom-4 w-0.5 bg-slate-200 transform md:-translate-x-1/2"></div>
+        
+        <div class="flex flex-col gap-12">
+          <!-- Step 1 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">1</span>
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Fabric Selection</h4>
+                <p class="text-xs text-slate-500">We source certified cotton, poly-blend, and heavy-duty materials tailored for durability and breathability.</p>
+              </div>
+            </div>
+            <div class="hidden md:block w-[45%]"></div>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">2</span>
+            <div class="hidden md:block w-[45%]"></div>
+            <div class="w-full md:w-[45%] pl-12 md:pl-8">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Design Consultation</h4>
+                <p class="text-xs text-slate-500">We map your brand guidelines to collar patterns, button colors, fit, and custom placement accents.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">3</span>
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Sample Development</h4>
+                <p class="text-xs text-slate-500">We stitch a physical prototype for design audit, measurement alignment, and customer sign-off.</p>
+              </div>
+            </div>
+            <div class="hidden md:block w-[45%]"></div>
+          </div>
+          
+          <!-- Step 4 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">4</span>
+            <div class="hidden md:block w-[45%]"></div>
+            <div class="w-full md:w-[45%] pl-12 md:pl-8">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Logo Embroidery/Printing</h4>
+                <p class="text-xs text-slate-500">Branding executes with Japanese computerized Tajima embroidery heads or multi-color screen printing.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Step 5 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">5</span>
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Bulk Stitching</h4>
+                <p class="text-xs text-slate-500">Approved patterns run through high-speed automated stitching lines using top-grade heavy-duty threads.</p>
+              </div>
+            </div>
+            <div class="hidden md:block w-[45%]"></div>
+          </div>
+          
+          <!-- Step 6 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">6</span>
+            <div class="hidden md:block w-[45%]"></div>
+            <div class="w-full md:w-[45%] pl-12 md:pl-8">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Quality Inspection</h4>
+                <p class="text-xs text-slate-500">Inspectors review seam strength, logo alignment, button reinforcement, and iron parameters.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Step 7 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">7</span>
+            <div class="w-full md:w-[45%] pl-12 md:pl-0 md:text-right">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Steam Ironing & Packing</h4>
+                <p class="text-xs text-slate-500">Uniforms are sanitised, steam pressed, individually bagged in transparent sleeves, and boxed by sizes.</p>
+              </div>
+            </div>
+            <div class="hidden md:block w-[45%]"></div>
+          </div>
+          
+          <!-- Step 8 -->
+          <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center">
+            <span class="absolute left-0 md:left-1/2 top-0 transform -translate-x-1.5 md:-translate-x-1/2 w-9.5 h-9.5 bg-white border-4 border-slate-900 rounded-full flex items-center justify-center font-bold text-xs z-10">8</span>
+            <div class="hidden md:block w-[45%]"></div>
+            <div class="w-full md:w-[45%] pl-12 md:pl-8">
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h4 class="font-bold text-slate-900 mb-1 text-base font-heading">Safe Delivery</h4>
+                <p class="text-xs text-slate-500">We dispatch via insured cargo partners, supplying tracking details till the shipment reaches your doorstep.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24 bg-white">
+    <div class="container mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">Why Choose Friends Garments</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-6">Engineering Uniforms Built to Last</h2>
+        <p class="text-slate-600 mb-8">We combine craft with advanced technology. We understand that uniforms are subject to daily wear, frequent laundering, and tough environments. Our solutions are explicitly designed to withstand these challenges while looking exceptionally smart.</p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="flex gap-3">
+            <span class="text-orange-600 font-bold">✔</span>
+            <div>
+              <h5 class="font-bold text-slate-900 text-sm mb-1">Premium Quality Fabrics</h5>
+              <p class="text-xs text-slate-500">Colorfast, anti-pilling, and shrink-resistant fabrics.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-3">
+            <span class="text-orange-600 font-bold">✔</span>
+            <div>
+              <h5 class="font-bold text-slate-900 text-sm mb-1">Experienced Tailors</h5>
+              <p class="text-xs text-slate-500">Skilled master cutters ensuring perfect fit parameters.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-3">
+            <span class="text-orange-600 font-bold">✔</span>
+            <div>
+              <h5 class="font-bold text-slate-900 text-sm mb-1">Custom Branding</h5>
+              <p class="text-xs text-slate-500">State-of-the-art logo embroidery and screen-print options.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-3">
+            <span class="text-orange-600 font-bold">✔</span>
+            <div>
+              <h5 class="font-bold text-slate-900 text-sm mb-1">Bulk Order Specialist</h5>
+              <p class="text-xs text-slate-500">High production capability matching strict timelines.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-3">
+            <span class="text-orange-600 font-bold">✔</span>
+            <div>
+              <h5 class="font-bold text-slate-900 text-sm mb-1">Competitive Pricing</h5>
+              <p class="text-xs text-slate-500">Unmatched value due to direct wholesale sourcing.</p>
+            </div>
+          </div>
+          
+          <div class="flex gap-3">
+            <span class="text-orange-600 font-bold">✔</span>
+            <div>
+              <h5 class="font-bold text-slate-900 text-sm mb-1">Pan India Shipping</h5>
+              <p class="text-xs text-slate-500">Insured delivery network covering remote sectors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex justify-center">
+        <div class="relative w-full max-w-sm aspect-square border-8 border-dashed border-slate-100 rounded-full flex items-center justify-center p-8">
+          <!-- Outer rotating simulation layout -->
+          <div class="absolute inset-0 border border-slate-200 rounded-full animate-spin-slow"></div>
+          
+          <div class="bg-slate-950 text-white rounded-2xl p-8 shadow-2xl text-center z-10 w-full">
+            <h3 class="text-4xl font-extrabold text-orange-500 font-heading mb-1">99.8%</h3>
+            <p class="text-xs text-slate-400 font-semibold mb-6 uppercase tracking-wider">Client Retention Rate</p>
+            <hr class="border-slate-800 mb-6">
+            <h3 class="text-4xl font-extrabold text-orange-500 font-heading mb-1">5 Million+</h3>
+            <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Meters of Fabric Handled</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section id="gallery" class="py-24 bg-slate-50 border-t border-b border-slate-200/50">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">Gallery Portfolio</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">Our Facility & Finished Uniforms</h2>
+        <p class="text-slate-500">Take a virtual tour inside our advanced manufacturing facility and look at some of our completed high-finish uniform shipments.</p>
+      </div>
+      
+      <!-- Filter controls -->
+      <div class="flex justify-center gap-3 flex-wrap mb-10">
+        <button (click)="activeGalleryFilter.set('all')" [class]="activeGalleryFilter() === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'" class="px-5 py-2 text-xs font-bold rounded-lg border transition duration-200">All Photos</button>
+        <button (click)="activeGalleryFilter.set('facility')" [class]="activeGalleryFilter() === 'facility' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'" class="px-5 py-2 text-xs font-bold rounded-lg border transition duration-200">Manufacturing Facility</button>
+        <button (click)="activeGalleryFilter.set('school-u')" [class]="activeGalleryFilter() === 'school-u' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'" class="px-5 py-2 text-xs font-bold rounded-lg border transition duration-200">School Sets</button>
+        <button (click)="activeGalleryFilter.set('corporate-u')" [class]="activeGalleryFilter() === 'corporate-u' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'" class="px-5 py-2 text-xs font-bold rounded-lg border transition duration-200">Corporate & Hotel</button>
+        <button (click)="activeGalleryFilter.set('industrial-u')" [class]="activeGalleryFilter() === 'industrial-u' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'" class="px-5 py-2 text-xs font-bold rounded-lg border transition duration-200">Industrial & Medical</button>
+      </div>
+      
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let item of filteredGalleryItems(); let i = index" 
+             (click)="openLightbox(i)"
+             [class.lg:col-span-2]="item.id === 1"
+             class="group bg-white border border-slate-200/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-orange-500/10 transition-all duration-300 flex flex-col cursor-pointer">
+          
+          <div class="relative w-full overflow-hidden bg-slate-100" 
+               [ngClass]="item.id === 1 ? 'aspect-[1.8] md:aspect-[2.15]' : 'aspect-[1.5]'">
+            
+            <!-- Main Photo -->
+            <img [src]="item.image" 
+                 [alt]="item.title" 
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('z-[-1]')">
+            
+            <!-- Graphic Gradient Placeholder (rendered behind or shown if image fails to load) -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center p-6 text-white text-center z-[-1] transition-all">
+              <span class="text-xs uppercase font-extrabold text-orange-500 tracking-widest mb-1.5">Friends Garments</span>
+              <span class="text-sm font-bold font-heading text-slate-100">{{ item.placeholder }}</span>
+              <span class="text-[10px] text-slate-400 mt-2 px-3 py-1 rounded bg-white/5 border border-white/10 uppercase tracking-widest font-semibold">Photo Loading...</span>
+            </div>
+            
+            <!-- Zoom Icon Overlay -->
+            <div class="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <span class="w-10 h-10 rounded-full bg-orange-600 text-white flex items-center justify-center shadow-lg text-sm font-bold">🔍</span>
+            </div>
+          </div>
+          
+          <!-- Card Info Footer (matching user sample) -->
+          <div class="p-5 flex flex-col bg-white">
+            <h3 class="text-sm font-extrabold text-orange-600 hover:text-orange-700 transition font-heading mb-1.5">{{ item.title }}</h3>
+            <p class="text-[11px] text-slate-500 font-medium leading-relaxed">{{ item.caption }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Testimonials -->
+  <section class="py-24 bg-white">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">Client Testimonials</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">What Our Customers Say</h2>
+        <p class="text-slate-500">Discover why procurement officers, business owners, and school trustees trust Friends Garments for all their bulk clothing needs.</p>
+      </div>
+      
+      <!-- Google Reviews rating -->
+      <div class="flex justify-center mb-12">
+        <div class="bg-slate-50 border border-slate-200/60 px-6 py-2.5 rounded-full flex items-center gap-3">
+          <span class="text-yellow-500 text-base tracking-widest">★★★★★</span>
+          <span class="text-xs text-slate-700 font-medium"><strong>4.9 / 5</strong> Based on 350+ Google Reviews</span>
+        </div>
+      </div>
+      
+      <!-- Interactive Slider layout -->
+      <div class="relative max-w-3xl mx-auto flex items-center gap-4">
+        <button (click)="prevTestimonial()" class="w-11 h-11 rounded-full border border-slate-200 hover:bg-orange-600 hover:border-orange-600 hover:text-white flex items-center justify-center text-slate-800 transition duration-200 flex-shrink-0" aria-label="Previous Testimonial">❮</button>
+        
+        <div class="overflow-hidden w-full py-4">
+          <div class="flex transition-transform duration-500" [style.transform]="'translateX(-' + activeTestimonialIndex() * 100 + '%)'">
+            <div *ngFor="let test of testimonials" class="min-w-full px-6 text-center flex flex-col items-center">
+              <p class="text-lg md:text-xl font-light italic text-slate-700 leading-relaxed mb-6">"{{ test.quote }}"</p>
+              <h4 class="font-bold text-slate-900 text-sm font-heading">{{ test.author }}</h4>
+              <p class="text-xs text-slate-400 mt-0.5">{{ test.role }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <button (click)="nextTestimonial()" class="w-11 h-11 rounded-full border border-slate-200 hover:bg-orange-600 hover:border-orange-600 hover:text-white flex items-center justify-center text-slate-800 transition duration-200 flex-shrink-0" aria-label="Next Testimonial">❯</button>
+      </div>
+      
+      <!-- Slide indicator dots -->
+      <div class="flex justify-center gap-2 mt-8">
+        <button *ngFor="let t of testimonials; let i = index" 
+                (click)="activeTestimonialIndex.set(i)"
+                [class]="activeTestimonialIndex() === i ? 'bg-orange-600 w-6' : 'bg-slate-200 w-2.5'"
+                class="h-2.5 rounded-full transition-all duration-300"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section Accordion -->
+  <section id="faq" class="py-24 bg-slate-50 border-t border-b border-slate-200/50">
+    <div class="container mx-auto px-4 md:px-6 max-w-3xl">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4">Frequently Asked Questions</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-4">Got Questions? We Have Answers</h2>
+        <p class="text-slate-500">Everything you need to know about placing bulk uniform orders, custom branding, and shipping logistics.</p>
+      </div>
+      
+      <div class="flex flex-col gap-4">
+        <!-- Q1 -->
+        <div class="bg-white border rounded-xl overflow-hidden transition duration-300" [class.border-orange-500]="activeFaqIndex() === 0" [class.border-slate-200]="activeFaqIndex() !== 0">
+          <button (click)="toggleFaq(0)" class="w-full px-6 py-5 flex justify-between items-center text-left font-bold text-slate-900 hover:text-orange-600 transition-colors">
+            <span class="text-sm sm:text-base">What is your Minimum Order Quantity (MOQ)?</span>
+            <span class="text-xl font-light text-slate-400 transform transition duration-300" [class.rotate-45]="activeFaqIndex() === 0">+</span>
+          </button>
+          <div *ngIf="activeFaqIndex() === 0" class="px-6 pb-5 text-xs sm:text-sm text-slate-500 leading-relaxed animate-fade-in">
+            Our standard Minimum Order Quantity (MOQ) is 50 pieces per style/color. This enables us to provide competitive direct-from-factory pricing and ensure consistent fabric dyeing batches. For custom pattern structures, MOQ may vary slightly.
+          </div>
+        </div>
+        
+        <!-- Q2 -->
+        <div class="bg-white border rounded-xl overflow-hidden transition duration-300" [class.border-orange-500]="activeFaqIndex() === 1" [class.border-slate-200]="activeFaqIndex() !== 1">
+          <button (click)="toggleFaq(1)" class="w-full px-6 py-5 flex justify-between items-center text-left font-bold text-slate-900 hover:text-orange-600 transition-colors">
+            <span class="text-sm sm:text-base">Do you provide prototype samples before starting bulk production?</span>
+            <span class="text-xl font-light text-slate-400 transform transition duration-300" [class.rotate-45]="activeFaqIndex() === 1">+</span>
+          </button>
+          <div *ngIf="activeFaqIndex() === 1" class="px-6 pb-5 text-xs sm:text-sm text-slate-500 leading-relaxed animate-fade-in">
+            Yes. Once commercial quotes are finalized and design sheets are locked, we manufacture a physical uniform sample with your logo embroidery/print. We proceed to bulk stitching only after you review the fit and issue an official sign-off.
+          </div>
+        </div>
+        
+        <!-- Q3 -->
+        <div class="bg-white border rounded-xl overflow-hidden transition duration-300" [class.border-orange-500]="activeFaqIndex() === 2" [class.border-slate-200]="activeFaqIndex() !== 2">
+          <button (click)="toggleFaq(2)" class="w-full px-6 py-5 flex justify-between items-center text-left font-bold text-slate-900 hover:text-orange-600 transition-colors">
+            <span class="text-sm sm:text-base">Can we choose custom fabric blends and corporate colors?</span>
+            <span class="text-xl font-light text-slate-400 transform transition duration-300" [class.rotate-45]="activeFaqIndex() === 2">+</span>
+          </button>
+          <div *ngIf="activeFaqIndex() === 2" class="px-6 pb-5 text-xs sm:text-sm text-slate-500 leading-relaxed animate-fade-in">
+            Absolutely. We offer a wide choice of fabrics: premium cotton, polyester-cotton, viscose, wool-blends, moisture-wicking dry-fit polyester, and specialty fire-retardant or anti-microbial fabrics. We match your corporate PMS (Pantone) codes accurately.
+          </div>
+        </div>
+        
+        <!-- Q4 -->
+        <div class="bg-white border rounded-xl overflow-hidden transition duration-300" [class.border-orange-500]="activeFaqIndex() === 3" [class.border-slate-200]="activeFaqIndex() !== 3">
+          <button (click)="toggleFaq(3)" class="w-full px-6 py-5 flex justify-between items-center text-left font-bold text-slate-900 hover:text-orange-600 transition-colors">
+            <span class="text-sm sm:text-base">What branding options do you offer for logo reproduction?</span>
+            <span class="text-xl font-light text-slate-400 transform transition duration-300" [class.rotate-45]="activeFaqIndex() === 3">+</span>
+          </button>
+          <div *ngIf="activeFaqIndex() === 3" class="px-6 pb-5 text-xs sm:text-sm text-slate-500 leading-relaxed animate-fade-in">
+            We provide multiple branding options: High-density Japanese computerized embroidery (ideal for blazers and shirts), Silk-screen printing (ideal for custom t-shirts), Heat-transfer vinyl printing, and woven branding patches stitched onto cuffs or pockets.
+          </div>
+        </div>
+        
+        <!-- Q5 -->
+        <div class="bg-white border rounded-xl overflow-hidden transition duration-300" [class.border-orange-500]="activeFaqIndex() === 4" [class.border-slate-200]="activeFaqIndex() !== 4">
+          <button (click)="toggleFaq(4)" class="w-full px-6 py-5 flex justify-between items-center text-left font-bold text-slate-900 hover:text-orange-600 transition-colors">
+            <span class="text-sm sm:text-base">Do you ship uniforms across India?</span>
+            <span class="text-xl font-light text-slate-400 transform transition duration-300" [class.rotate-45]="activeFaqIndex() === 4">+</span>
+          </button>
+          <div *ngIf="activeFaqIndex() === 4" class="px-6 pb-5 text-xs sm:text-sm text-slate-500 leading-relaxed animate-fade-in">
+            Yes, we ship pan-India. We have contracts with leading surface and air cargo networks to ensure safe, insured, and tracked shipping. We handle bulk shipping consignments directly to multiple corporate branch offices or campuses.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Request Quote Section -->
+  <section id="contact" class="py-24 bg-white">
+    <div class="container mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <div class="flex flex-col">
+        <span class="bg-orange-100 text-orange-600 text-xs font-semibold px-4 py-1.5 rounded-full border border-orange-200 uppercase tracking-widest mb-4 w-max">Get in Touch</span>
+        <h2 class="text-3xl md:text-4xl font-bold font-heading text-slate-900 mb-6">Let's Discuss Your Uniform Requirements</h2>
+        <p class="text-slate-500 mb-8">Our tailoring consultants are ready to assist you. Send us a message, drop by our unit, or fill out the Quote form to get an estimate within 24 hours.</p>
+        
+        <div class="flex flex-col gap-6 mb-8">
+          <!-- Address -->
+          <div class="flex gap-4 items-start bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <span class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl">📍</span>
+            <div>
+              <h5 class="font-extrabold text-slate-900 text-base mb-1">Our Office Address</h5>
+              <p class="text-sm font-semibold text-slate-700 leading-relaxed">{{ factoryAddress }}</p>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="flex gap-4 items-start bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <span class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl">📞</span>
+            <div>
+              <h5 class="font-extrabold text-slate-900 text-base mb-1">Call / WhatsApp</h5>
+              <p class="text-sm font-semibold text-slate-700">{{ contactPhone }}</p>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex gap-4 items-start bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <span class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl">✉️</span>
+            <div>
+              <h5 class="font-extrabold text-slate-900 text-base mb-1">Email Us</h5>
+              <p class="text-sm font-semibold text-slate-700">{{ contactEmail }}</p>
+            </div>
+          </div>
+
+          <!-- GST -->
+          <div class="flex gap-4 items-start bg-orange-50 border border-orange-200 rounded-2xl p-5">
+            <span class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl">🧾</span>
+            <div>
+              <h5 class="font-extrabold text-slate-900 text-base mb-1">GST Registration</h5>
+              <p class="text-sm font-bold text-orange-700 tracking-widest">{{ gstin }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="h-60 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center text-slate-400 font-semibold text-sm">
+          <span>📍 Embedded Interactive Google Maps View</span>
+        </div>
+      </div>
+      
+      <!-- Inline Quote Request Form -->
+      <div class="bg-white border border-slate-200/60 p-8 lg:p-10 rounded-2xl shadow-lg">
+        <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Request a Quote</h3>
+        <p class="text-xs text-slate-500 mb-6">Provide details about your bulk uniform requirements, and our tailoring team will build an estimate for you.</p>
+        
+        <form (submit)="onSubmitQuote($event)" class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="companyName" class="text-xs font-bold text-slate-700">Company / Institution Name*</label>
+              <input type="text" id="companyName" required [(ngModel)]="quoteForm.companyName" name="companyName" placeholder="e.g. Apex Public School" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="contactPerson" class="text-xs font-bold text-slate-700">Contact Person Name*</label>
+              <input type="text" id="contactPerson" required [(ngModel)]="quoteForm.contactPerson" name="contactPerson" placeholder="e.g. Rahul Sharma" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="phone" class="text-xs font-bold text-slate-700">Phone Number*</label>
+              <input type="tel" id="phone" required [(ngModel)]="quoteForm.phone" name="phone" placeholder="e.g. 9876543210" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="email" class="text-xs font-bold text-slate-700">Email Address*</label>
+              <input type="email" id="email" required [(ngModel)]="quoteForm.email" name="email" placeholder="e.g. purchase@apex.com" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="uniformType" class="text-xs font-bold text-slate-700">Uniform Type*</label>
+              <select id="uniformType" required [(ngModel)]="quoteForm.uniformType" name="uniformType" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+                <option value="" disabled selected>Select Uniform Style</option>
+                <option value="school">School Uniforms</option>
+                <option value="college">College Uniforms</option>
+                <option value="corporate">Corporate Office Uniforms</option>
+                <option value="industrial">Industrial Workwear / Boiler Suits</option>
+                <option value="hospital">Hospital Scrubs & Lab Coats</option>
+                <option value="hotel">Hotel & Chef Coats</option>
+                <option value="security">Security Agency Wear</option>
+                <option value="housekeeping">Housekeeping Uniforms</option>
+                <option value="sports">Sports Jerseys & Custom Tees</option>
+                <option value="other">Other Customized Apparel</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="quantity" class="text-xs font-bold text-slate-700">Estimated Quantity (Min 50)*</label>
+              <input type="number" id="quantity" min="50" required [(ngModel)]="quoteForm.quantity" name="quantity" placeholder="e.g. 150" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+            </div>
+          </div>
+          
+          <div class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold text-slate-700">Upload Institution Logo (Optional)</span>
+            <label class="cursor-pointer">
+              <div class="border-2 border-dashed border-slate-200 bg-slate-50 rounded-lg p-5 flex flex-col items-center justify-center gap-2 hover:bg-orange-50 hover:border-orange-600 transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-400"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <p class="text-[11px] text-slate-400 font-semibold" [class.text-orange-600]="quoteForm.fileName">
+                  {{ quoteForm.fileName || 'Drag and drop or click to upload logo file (PNG, JPG, PDF)' }}
+                </p>
+              </div>
+              <input type="file" accept=".png, .jpg, .jpeg, .pdf" (change)="onLogoFileSelected($event)" class="hidden">
+            </label>
+          </div>
+          
+          <div class="flex flex-col gap-1.5">
+            <label for="message" class="text-xs font-bold text-slate-700">Detailed Specifications</label>
+            <textarea id="message" rows="3" [(ngModel)]="quoteForm.message" name="message" placeholder="Enter color preferences, sizes layout, packaging details, or PMS matches..." class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition"></textarea>
+          </div>
+          
+          <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg mt-2 shadow-lg shadow-orange-600/20 transition duration-300">Submit Quote Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer Section -->
+<footer class="bg-slate-950 text-slate-300 py-16 border-t-4 border-orange-600">
+  <div class="container mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+    <div>
+      <a href="#" (click)="scrollToSection('home', $event)" class="flex items-center gap-2.5 text-xl font-bold font-heading text-white mb-6">
+        <span class="w-8 h-8 bg-orange-600 text-white rounded-tr-lg rounded-bl-lg rounded-tl-lg rounded-br-none flex items-center justify-content-center text-sm font-black">F</span>
+        <span>Friends<span class="text-orange-600">Garments</span></span>
+      </a>
+      <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+        Friends Garments is a certified bulk apparel manufacturer and corporate custom stitching factory delivering durable corporate workwear and educational campus uniforms across India.
+      </p>
+      <div class="flex gap-3">
+        <span class="w-8 h-8 rounded-full bg-slate-900 hover:bg-orange-600 text-white flex items-center justify-center text-sm cursor-pointer transition">🔵</span>
+        <span class="w-8 h-8 rounded-full bg-slate-900 hover:bg-orange-600 text-white flex items-center justify-center text-sm cursor-pointer transition">💼</span>
+        <span class="w-8 h-8 rounded-full bg-slate-900 hover:bg-orange-600 text-white flex items-center justify-center text-sm cursor-pointer transition">📸</span>
+      </div>
+    </div>
+    
+    <div>
+      <h4 class="text-white text-sm font-bold font-heading uppercase tracking-wider border-b border-slate-800 pb-3 mb-4">Quick Links</h4>
+      <ul class="flex flex-col gap-2.5 text-xs">
+        <li><a href="#home" (click)="scrollToSection('home', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Home</a></li>
+        <li><a href="#about" (click)="scrollToSection('about', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">About Us</a></li>
+        <li><a href="#products" (click)="scrollToSection('products', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Uniform Products</a></li>
+        <li><a href="#industries" (click)="scrollToSection('industries', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Client Industries</a></li>
+        <li><a href="#process" (click)="scrollToSection('process', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Stitching Process</a></li>
+        <li><a href="#faq" (click)="scrollToSection('faq', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">FAQs</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h4 class="text-white text-sm font-bold font-heading uppercase tracking-wider border-b border-slate-800 pb-3 mb-4">Categories</h4>
+      <ul class="flex flex-col gap-2.5 text-xs">
+        <li><a href="#products" (click)="footerFilter('school', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">School & College</a></li>
+        <li><a href="#products" (click)="footerFilter('corporate', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Corporate Blazers</a></li>
+        <li><a href="#products" (click)="footerFilter('industrial', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Industrial & Safety</a></li>
+        <li><a href="#products" (click)="footerFilter('medical', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Hospital Scrubs</a></li>
+        <li><a href="#products" (click)="footerFilter('hospitality', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Hotel Chef Coats</a></li>
+        <li><a href="#products" (click)="footerFilter('sports', $event)" class="hover:text-orange-500 hover:pl-1 transition-all">Sports Apparel</a></li>
+      </ul>
+    </div>
+    
+    <div class="text-xs">
+      <h4 class="text-white text-sm font-bold font-heading uppercase tracking-wider border-b border-slate-800 pb-3 mb-4">Official Contacts</h4>
+      <div class="flex flex-col gap-3">
+        <div>
+          <span class="text-orange-400 font-bold text-[11px] uppercase tracking-widest">📞 Phone / WhatsApp</span>
+          <p class="text-white font-semibold text-sm mt-0.5">{{ contactPhone }}</p>
+        </div>
+        <div>
+          <span class="text-orange-400 font-bold text-[11px] uppercase tracking-widest">✉️ Email</span>
+          <p class="text-white font-semibold text-sm mt-0.5">{{ contactEmail }}</p>
+        </div>
+        <div>
+          <span class="text-orange-400 font-bold text-[11px] uppercase tracking-widest">📍 Address</span>
+          <p class="text-slate-300 text-[12px] font-medium leading-relaxed mt-0.5">{{ factoryAddress }}</p>
+        </div>
+        <div class="border-t border-slate-800 pt-3">
+          <span class="text-orange-400 font-bold text-[11px] uppercase tracking-widest">🧾 GSTIN</span>
+          <p class="text-white font-bold text-sm mt-0.5 tracking-widest">{{ gstin }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="container mx-auto px-4 md:px-6 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-4">
+    <p>&copy; 2026 {{ companyName }}. All Rights Reserved. Bulk durability & branding guaranteed.</p>
+    <div class="flex gap-4">
+      <span>GSTIN: {{ gstin }}</span>
+      <a href="#" (click)="downloadCatalogue($event)" class="hover:text-white transition">Product Catalogue PDF</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/916384240822?text=Hi%20Friends%20Garments%2C%20I%20am%20interested%20in%20placing%20a%20bulk%20uniform%20order.%20Please%20connect%20me%20with%20a%20sales%20representative." 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 hover:-translate-y-1 transition duration-300 z-50"
+   aria-label="Contact Friends Garments on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.37 5.378 0 12.003 0a11.94 11.94 0 0 1 8.502 3.506c2.47 2.47 3.831 5.757 3.831 9.255a11.96 11.96 0 0 1-11.997 12c-2.033 0-4.032-.518-5.803-1.502L0 24zm6.104-3.525c1.659.986 3.284 1.489 4.887 1.49 5.518 0 10.007-4.492 10.009-10.02.001-2.678-1.042-5.197-2.937-7.094A9.873 9.873 0 0 0 12.002 2.01c-5.524 0-10.014 4.496-10.017 10.026-.002 1.785.474 3.486 1.38 5.01L2.247 21.91l4.13-1.084-.216-.351zM17.47 15.3c-.3-.149-1.77-.874-2.034-.972-.263-.099-.455-.149-.646.15-.19.3-.74.927-.907 1.125-.166.199-.333.223-.63.074-.3-.149-1.268-.467-2.414-1.493-.893-.797-1.496-1.783-1.672-2.08-.177-.298-.019-.46.13-.608.134-.133.3-.347.45-.52.149-.174.199-.298.299-.497.099-.2.05-.372-.025-.52-.075-.149-.646-1.561-.886-2.137-.233-.562-.47-.487-.646-.496-.167-.008-.36-.01-.554-.01-.195 0-.514.073-.782.368-.269.297-1.023 1.002-1.023 2.443s1.048 2.833 1.194 3.031c.147.198 2.062 3.15 4.996 4.417.697.301 1.242.482 1.667.617.7.223 1.338.192 1.843.116.564-.085 1.77-.724 2.022-1.424.252-.699.252-1.299.176-1.424-.075-.124-.269-.198-.569-.347z"/></svg>
+</a>
+
+<!-- Size Chart Modal -->
+<div *ngIf="isSizeModalOpen()" class="fixed inset-0 z-[200] flex items-center justify-center p-4">
+  <div (click)="closeModal('size')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+  
+  <div class="relative bg-white rounded-2xl shadow-2xl p-6 lg:p-8 w-full max-w-3xl max-h-[90vh] overflow-y-auto z-10 animate-zoom-in">
+    <button (click)="closeModal('size')" class="absolute top-4 right-4 text-slate-400 hover:text-orange-600 text-2xl" aria-label="Close Modal">&times;</button>
+    
+    <div class="mb-6">
+      <h3 class="text-xl font-bold font-heading text-slate-900 mb-1">Friends Garments Size Chart</h3>
+      <p class="text-xs text-slate-400">Use the selection tabs below to view measurements for different uniform categories. All sizes are in inches.</p>
+    </div>
+    
+    <!-- Modal Sizing Tabs -->
+    <div class="flex gap-1 border-b border-slate-200 pb-1 mb-6">
+      <button (click)="activeSizeTab.set('shirts')" [class.border-orange-600]="activeSizeTab() === 'shirts'" [class.text-orange-600]="activeSizeTab() === 'shirts'" class="px-4 py-2 text-sm font-bold border-b-3 border-transparent text-slate-400 hover:text-slate-800 transition">Shirts & Polo Tops</button>
+      <button (click)="activeSizeTab.set('trousers')" [class.border-orange-600]="activeSizeTab() === 'trousers'" [class.text-orange-600]="activeSizeTab() === 'trousers'" class="px-4 py-2 text-sm font-bold border-b-3 border-transparent text-slate-400 hover:text-slate-800 transition">Trousers & Skirts</button>
+      <button (click)="activeSizeTab.set('blazers')" [class.border-orange-600]="activeSizeTab() === 'blazers'" [class.text-orange-600]="activeSizeTab() === 'blazers'" class="px-4 py-2 text-sm font-bold border-b-3 border-transparent text-slate-400 hover:text-slate-800 transition">Blazers & Workwear</button>
+    </div>
+    
+    <!-- Sizing Tables -->
+    <div class="overflow-x-auto max-h-[300px] border border-slate-200 rounded-xl">
+      <!-- Shirts Table -->
+      <table *ngIf="activeSizeTab() === 'shirts'" class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 text-slate-800 font-bold border-b border-slate-200">
+            <th class="p-3.5">Size Label</th>
+            <th class="p-3.5">Chest (Inches)</th>
+            <th class="p-3.5">Shoulder (Inches)</th>
+            <th class="p-3.5">Sleeve (Inches)</th>
+            <th class="p-3.5">Collar (Inches)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">XS (36)</td>
+            <td class="p-3.5">36"</td>
+            <td class="p-3.5">16.5"</td>
+            <td class="p-3.5">23"</td>
+            <td class="p-3.5">14.5"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">S (38)</td>
+            <td class="p-3.5">38"</td>
+            <td class="p-3.5">17.2"</td>
+            <td class="p-3.5">23.5"</td>
+            <td class="p-3.5">15"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">M (40)</td>
+            <td class="p-3.5">40"</td>
+            <td class="p-3.5">18"</td>
+            <td class="p-3.5">24"</td>
+            <td class="p-3.5">15.5"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">L (42)</td>
+            <td class="p-3.5">42"</td>
+            <td class="p-3.5">18.8"</td>
+            <td class="p-3.5">24.5"</td>
+            <td class="p-3.5">16"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">XL (44)</td>
+            <td class="p-3.5">44"</td>
+            <td class="p-3.5">19.5"</td>
+            <td class="p-3.5">25"</td>
+            <td class="p-3.5">16.5"</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Trousers Table -->
+      <table *ngIf="activeSizeTab() === 'trousers'" class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 text-slate-800 font-bold border-b border-slate-200">
+            <th class="p-3.5">Size Label</th>
+            <th class="p-3.5">Waist (Inches)</th>
+            <th class="p-3.5">Hip (Inches)</th>
+            <th class="p-3.5">Inseam (Inches)</th>
+            <th class="p-3.5">Outseam (Inches)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">XS (28)</td>
+            <td class="p-3.5">28"</td>
+            <td class="p-3.5">35"</td>
+            <td class="p-3.5">30"</td>
+            <td class="p-3.5">39"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">S (30)</td>
+            <td class="p-3.5">30"</td>
+            <td class="p-3.5">37"</td>
+            <td class="p-3.5">30.5"</td>
+            <td class="p-3.5">40"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">M (32)</td>
+            <td class="p-3.5">32"</td>
+            <td class="p-3.5">39"</td>
+            <td class="p-3.5">31"</td>
+            <td class="p-3.5">41"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">L (34)</td>
+            <td class="p-3.5">34"</td>
+            <td class="p-3.5">41"</td>
+            <td class="p-3.5">31.5"</td>
+            <td class="p-3.5">42"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">XL (36)</td>
+            <td class="p-3.5">36"</td>
+            <td class="p-3.5">43"</td>
+            <td class="p-3.5">32"</td>
+            <td class="p-3.5">43"</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Blazers Table -->
+      <table *ngIf="activeSizeTab() === 'blazers'" class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 text-slate-800 font-bold border-b border-slate-200">
+            <th class="p-3.5">Size Label</th>
+            <th class="p-3.5">Chest Width (Inches)</th>
+            <th class="p-3.5">Shoulder Width (Inches)</th>
+            <th class="p-3.5">Sleeve (Inches)</th>
+            <th class="p-3.5">Length (Inches)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">XS (36)</td>
+            <td class="p-3.5">38"</td>
+            <td class="p-3.5">17"</td>
+            <td class="p-3.5">23.5"</td>
+            <td class="p-3.5">27.5"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">S (38)</td>
+            <td class="p-3.5">40"</td>
+            <td class="p-3.5">17.8"</td>
+            <td class="p-3.5">24"</td>
+            <td class="p-3.5">28"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">M (40)</td>
+            <td class="p-3.5">42"</td>
+            <td class="p-3.5">18.5"</td>
+            <td class="p-3.5">24.5"</td>
+            <td class="p-3.5">28.5"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">L (42)</td>
+            <td class="p-3.5">44"</td>
+            <td class="p-3.5">19.2"</td>
+            <td class="p-3.5">25"</td>
+            <td class="p-3.5">29"</td>
+          </tr>
+          <tr class="border-b border-slate-100 hover:bg-slate-50/50">
+            <td class="p-3.5 font-bold">XL (44)</td>
+            <td class="p-3.5">46"</td>
+            <td class="p-3.5">20"</td>
+            <td class="p-3.5">25.5"</td>
+            <td class="p-3.5">29.5"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="mt-6 border-t border-slate-100 pt-5 flex justify-between items-center flex-wrap gap-4 text-slate-500 text-[10px]">
+      <p>💡 <em>Tip: For custom sizing arrays (different lengths/extra-large), please attach specs to your Quote inquiry.</em></p>
+      <button (click)="closeModal('size')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-6 py-2 rounded">Got It</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quote Request Form Modal -->
+<div *ngIf="isQuoteModalOpen()" class="fixed inset-0 z-[200] flex items-center justify-center p-4">
+  <div (click)="closeModal('quote')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+  
+  <div class="relative bg-white rounded-2xl shadow-2xl p-6 lg:p-8 w-full max-w-xl max-h-[90vh] overflow-y-auto z-10 animate-zoom-in">
+    <button (click)="closeModal('quote')" class="absolute top-4 right-4 text-slate-400 hover:text-orange-600 text-2xl" aria-label="Close Modal">&times;</button>
+    
+    <div class="mb-6">
+      <h3 class="text-xl font-bold font-heading text-slate-900 mb-1">Request Bulk Quote Estimation</h3>
+      <p class="text-xs text-slate-400">Fill out the primary parameters. Our tailoring procurement division will reply in 12-24 hours.</p>
+    </div>
+    
+    <form (submit)="onSubmitQuote($event)" class="flex flex-col gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="m-companyName" class="text-xs font-bold text-slate-700">Company / Institution Name*</label>
+          <input type="text" id="m-companyName" required [(ngModel)]="quoteForm.companyName" name="companyName" placeholder="e.g. Apex Public School" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="m-contactPerson" class="text-xs font-bold text-slate-700">Contact Person Name*</label>
+          <input type="text" id="m-contactPerson" required [(ngModel)]="quoteForm.contactPerson" name="contactPerson" placeholder="e.g. Rahul Sharma" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="m-phone" class="text-xs font-bold text-slate-700">Phone Number*</label>
+          <input type="tel" id="m-phone" required [(ngModel)]="quoteForm.phone" name="phone" placeholder="e.g. 9876543210" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="m-email" class="text-xs font-bold text-slate-700">Email Address*</label>
+          <input type="email" id="m-email" required [(ngModel)]="quoteForm.email" name="email" placeholder="e.g. purchase@apex.com" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="m-uniformType" class="text-xs font-bold text-slate-700">Uniform Type*</label>
+          <select id="m-uniformType" required [(ngModel)]="quoteForm.uniformType" name="uniformType" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+            <option value="" disabled selected>Select Uniform Style</option>
+            <option value="school">School Uniforms</option>
+            <option value="college">College Uniforms</option>
+            <option value="corporate">Corporate Office Uniforms</option>
+            <option value="industrial">Industrial Workwear / Boiler Suits</option>
+            <option value="hospital">Hospital Scrubs & Lab Coats</option>
+            <option value="hotel">Hotel & Chef Coats</option>
+            <option value="security">Security Agency Wear</option>
+            <option value="housekeeping">Housekeeping Uniforms</option>
+            <option value="sports">Sports Jerseys & Custom Tees</option>
+            <option value="other">Other Customized Apparel</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="m-quantity" class="text-xs font-bold text-slate-700">Estimated Quantity (Min 50)*</label>
+          <input type="number" id="m-quantity" min="50" required [(ngModel)]="quoteForm.quantity" name="quantity" placeholder="e.g. 150" class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition">
+        </div>
+      </div>
+      
+      <div class="flex flex-col gap-1.5">
+        <span class="text-xs font-bold text-slate-700">Upload Institution Logo (Optional)</span>
+        <label class="cursor-pointer">
+          <div class="border-2 border-dashed border-slate-200 bg-slate-50 rounded-lg p-4 flex flex-col items-center justify-center gap-2 hover:bg-orange-50 hover:border-orange-600 transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-400"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <p class="text-[10px] text-slate-400 font-semibold" [class.text-orange-600]="quoteForm.fileName">
+              {{ quoteForm.fileName || 'Drag and drop or click to upload logo file' }}
+            </p>
+          </div>
+          <input type="file" accept=".png, .jpg, .jpeg, .pdf" (change)="onLogoFileSelected($event)" class="hidden">
+        </label>
+      </div>
+      
+      <div class="flex flex-col gap-1.5">
+        <label for="m-message" class="text-xs font-bold text-slate-700">Specifications / Color Choices</label>
+        <textarea id="m-message" rows="3" [(ngModel)]="quoteForm.message" name="message" placeholder="Provide extra specifications..." class="bg-slate-50 border border-slate-200 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/10 rounded-lg px-4 py-2.5 text-sm transition"></textarea>
+      </div>
+      
+      <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg mt-2 shadow-lg shadow-orange-600/20 transition duration-300">Submit Quote Request</button>
+    </form>
+  </div>
+</div>
+
+<!-- Image Lightbox Modal -->
+<div *ngIf="activeLightboxIndex() !== null" class="fixed inset-0 z-[250] bg-slate-950/95 flex flex-col items-center justify-center p-4">
+  <div (click)="closeLightbox()" class="absolute inset-0"></div>
+  
+  <button (click)="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-orange-600 text-4xl font-light z-10" aria-label="Close Lightbox">&times;</button>
+  <button (click)="prevLightbox()" class="absolute left-6 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/10 text-white rounded-full flex items-center justify-center text-xl hover:bg-orange-600 transition z-10">❮</button>
+  
+  <div class="relative z-10 max-w-4xl max-h-[80vh] flex flex-col items-center gap-4 animate-zoom-in">
+    <div class="relative w-full md:w-[680px] aspect-[1.5] rounded-2xl flex items-center justify-center text-2xl font-black font-heading text-white text-shadow-md shadow-2xl overflow-hidden bg-slate-950 border border-white/10">
+      <!-- Main Photo -->
+      <img [src]="filteredGalleryItems()[activeLightboxIndex()!]?.image"
+           [alt]="filteredGalleryItems()[activeLightboxIndex()!]?.title"
+           class="absolute inset-0 w-full h-full object-cover"
+           onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+      
+      <!-- Graphic fallback -->
+      <div class="hidden absolute inset-0 bg-gradient-to-tr from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center p-6 text-white text-center">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('images/friends_hero.png');"></div>
+        <span class="relative z-10">{{ filteredGalleryItems()[activeLightboxIndex()!]?.placeholder }}</span>
+      </div>
+    </div>
+    
+    <div class="text-center text-white max-w-xl mt-2">
+      <h4 class="font-bold text-base font-heading">{{ filteredGalleryItems()[activeLightboxIndex()!]?.title }}</h4>
+      <p class="text-xs text-slate-400 mt-1">{{ filteredGalleryItems()[activeLightboxIndex()!]?.caption }}</p>
+    </div>
+  </div>
+  
+  <button (click)="nextLightbox()" class="absolute right-6 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/10 text-white rounded-full flex items-center justify-center text-xl hover:bg-orange-600 transition z-10">❯</button>
+</div>
+
+<!-- Success Message Modal -->
+<div *ngIf="isSuccessModalOpen()" class="fixed inset-0 z-[200] flex items-center justify-center p-4">
+  <div (click)="closeModal('success')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+  
+  <div class="relative bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center z-10 animate-zoom-in">
+    <button (click)="closeModal('success')" class="absolute top-4 right-4 text-slate-400 hover:text-orange-600 text-2xl" aria-label="Close Modal">&times;</button>
+    
+    <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center text-3xl font-extrabold mx-auto mb-6">✓</div>
+    <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Quote Request Submitted!</h3>
+    <p class="text-xs text-slate-500 leading-relaxed mb-6">
+      Thank you for contacting Friends Garments. We have received your parameters and will assign a tailoring specialist to review your logo/details and email a comprehensive bid within 24 hours.
+    </p>
+    <button (click)="closeModal('success')" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg transition duration-200">Return to Site</button>
+  </div>
+</div>
