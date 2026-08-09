@@ -35,7 +35,7 @@ export class App {
   readonly contactPhone = '+91 96007 97849';
   readonly contactEmail = 'friendsgarments.cbe@gmail.com';
   readonly factoryAddress = 'No.343, 3rd Floor, Prozone Mall Entrance (Opp), Sathy Main Road, LGB Bus Stop, Coimbatore - 641 035';
-  readonly administrativePhone = '+91 96007 97849';
+  readonly administrativePhone = '919600797849';
 
   // --- Dynamic Application State Signals ---
   isMobileMenuOpen = signal(false);
@@ -487,22 +487,22 @@ export class App {
 
     // Attractive combined Tamil and English WhatsApp message template
     const whatsappMsg = `வணக்கம் Friends Garments! I would like to request a bulk uniform quote:
----------------------------------------------
-📋 Bulk Quote Inquiry / மொத்த விலை விபரம்
+    ---------------------------------------------
+    📋 Bulk Quote Inquiry / மொத்த விலை விபரம்
 
-🏢 Company / நிறுவனம்: ${f.companyName || 'N/A'}
-👤 Contact Person / தொடர்பு நபர்: ${f.contactPerson || 'N/A'}
-📞 Phone / தொலைபேசி: ${f.phone || 'N/A'}
-✉️ Email / மின்னஞ்சல்: ${f.email || 'N/A'}
-👔 Uniform Style / சீருடை வகை: ${typeLabel}
-🔢 Quantity / எண்ணிக்கை: ${f.quantity || 'N/A'}
-📝 Specifications / குறிப்புகள்: ${f.message || 'None'}
----------------------------------------------
-தயவுசெய்து எங்கள் நிறுவனத்திற்கான தையல் கட்டண விவரங்களை அனுப்பவும்.
-Please send us fabric details and pricing estimates. Thank you!`;
+    🏢 Company / நிறுவனம்: ${f.companyName || 'N/A'}
+    👤 Contact Person / தொடர்பு நபர்: ${f.contactPerson || 'N/A'}
+    📞 Phone / தொலைபேசி: ${f.phone || 'N/A'}
+    ✉️ Email / மின்னஞ்சல்: ${f.email || 'N/A'}
+    👔 Uniform Style / சீருடை வகை: ${typeLabel}
+    🔢 Quantity / எண்ணிக்கை: ${f.quantity || 'N/A'}
+    📝 Specifications / குறிப்புகள்: ${f.message || 'None'}
+    ---------------------------------------------
+    தயவுசெய்து எங்கள் நிறுவனத்திற்கான தையல் கட்டண விவரங்களை அனுப்பவும்.
+    Please send us fabric details and pricing estimates. Thank you!`;
 
     const encodedText = encodeURIComponent(whatsappMsg);
-    const whatsappUrl = `https://wa.me/916384240822?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/${this.administrativePhone}?text=${encodedText}`;
 
     // Open WhatsApp in a new tab/window
     window.open(whatsappUrl, '_blank');
